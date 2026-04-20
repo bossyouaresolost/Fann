@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fann Mountains · 10-Week Training Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a18;--ink2:#4a4a44;--ink3:#8a8a80;--paper:#f5f2eb;--paper2:#ede9df;--paper3:#e2ddd1;--accent:#2d5a3d;--accent2:#4a8c60;--accent-light:#d4e8da;--amber:#8a5a1a;--amber-light:#f0e4c8;--red:#7a2525;--red-light:#f0d8d8;--blue:#1a3a5a;--blue-light:#d4e0ec;--purple:#3d2a5a;--purple-light:#e0d4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-size:14px;line-height:1.6;min-height:100vh}
+.header{background:var(--ink);color:var(--paper);padding:2rem 2rem 1.5rem;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border:1px solid rgba(245,242,235,.08);border-radius:50%}
+.header::after{content:'';position:absolute;top:-10px;right:60px;width:120px;height:120px;border:1px solid rgba(245,242,235,.05);border-radius:50%}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.title-block h1{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1.1;color:var(--paper);margin-bottom:.25rem}
+.title-block h1 em{font-style:italic;color:rgba(245,242,235,.6)}
+.title-block p{font-size:12px;color:rgba(245,242,235,.5);font-family:'DM Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.countdown-block{text-align:right}
+.countdown-number{font-family:'DM Serif Display',serif;font-size:3.5rem;line-height:1;color:var(--paper)}
+.countdown-label{font-size:11px;color:rgba(245,242,235,.45);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
+.countdown-date{font-size:12px;color:rgba(245,242,235,.35);margin-top:2px}
+.header-stats{display:flex;gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(245,242,235,.1);flex-wrap:wrap}
+.hstat-val{font-family:'DM Mono',monospace;font-size:1.2rem;font-weight:500;color:var(--paper)}
+.hstat-lbl{font-size:11px;color:rgba(245,242,235,.4);text-transform:uppercase;letter-spacing:.08em}
+.overall-bar{margin-top:1.2rem}
+.overall-bar-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(245,242,235,.4);margin-bottom:5px;font-family:'DM Mono',monospace}
+.bar-track{height:3px;background:rgba(245,242,235,.1);border-radius:2px}
+.bar-fill{height:3px;background:var(--accent2);border-radius:2px;transition:width .4s ease}
+.nav{background:var(--paper2);border-bottom:1px solid var(--paper3);padding:0 2rem;display:flex;overflow-x:auto}
+.nav-btn{padding:.75rem 1.2rem;font-size:12px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--ink3);border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;font-family:'Instrument Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.view{display:none;padding:2rem;max-width:1100px;margin:0 auto}
+.view.active{display:block}
+.phase-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.phase-title{font-family:'DM Serif Display',serif;font-size:1.5rem}
+.phase-tag{font-size:11px;font-family:'DM Mono',monospace;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
+.tag-p1{background:var(--purple-light);color:var(--purple)}
+.tag-p2{background:var(--blue-light);color:var(--blue)}
+.tag-p3{background:var(--amber-light);color:var(--amber)}
+.phase-desc{font-size:13px;color:var(--ink2);margin-bottom:1.5rem;line-height:1.7;max-width:640px}
+.week-block{margin-bottom:2rem}
+.week-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem}
+.week-title-group{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.week-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.week-name{font-weight:600;font-size:15px}
+.week-deload-tag{font-size:10px;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:20px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+.today-badge{font-size:10px;background:var(--accent);color:white;padding:1px 6px;border-radius:20px;font-family:'DM Mono',monospace;margin-left:4px}
+.week-progress-wrap{display:flex;align-items:center;gap:8px}
+.week-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);min-width:38px;text-align:right}
+.week-bar-track{width:100px;height:3px;background:var(--paper3);border-radius:2px}
+.week-bar-fill{height:3px;background:var(--accent2);border-radius:2px;transition:width .3s}
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+@media(max-width:800px){.days-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.days-grid{grid-template-columns:1fr}}
+.day-card{background:var(--paper);border:1px solid var(--paper3);border-radius:10px;transition:border-color .15s;overflow:hidden}
+.day-card.done{background:var(--accent-light);border-color:var(--accent2)}
+.day-card.done .day-name{color:var(--accent)}
+.day-card.today{border-color:var(--accent);border-width:2px}
+.day-card.past:not(.done){opacity:.6}
+.day-header{padding:10px 10px 8px;cursor:pointer;user-select:none}
+.day-header:hover{background:rgba(0,0,0,.025)}
+.day-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
+.day-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3)}
+.day-card.today .day-date{color:var(--accent);font-weight:500}
+.day-dow{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin-bottom:5px}
+.day-session-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--paper3);background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;transition:all .2s}
+.day-card.done .day-session-check{background:var(--accent);border-color:var(--accent);color:white}
+.day-type{display:inline-block;font-size:10px;padding:1px 6px;border-radius:20px;font-family:'DM Mono',monospace;margin-bottom:4px}
+.type-strength{background:var(--purple-light);color:var(--purple)}
+.type-cardio{background:var(--blue-light);color:var(--blue)}
+.type-mobility{background:var(--accent-light);color:var(--accent)}
+.type-hike{background:var(--amber-light);color:var(--amber)}
+.type-downhill{background:var(--red-light);color:var(--red)}
+.type-rest{background:var(--paper2);color:var(--ink3)}
+.type-hills{background:var(--red-light);color:var(--red)}
+.day-name{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:3px}
+.day-duration{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3)}
+.ex-mini-bar{height:2px;background:var(--paper3);border-radius:1px;overflow:hidden;margin:5px 0 3px}
+.ex-mini-fill{height:2px;background:var(--accent2);border-radius:1px;transition:width .2s}
+.expand-hint{font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace}
+.day-exercises{display:none;border-top:1px solid var(--paper3);padding:8px 10px 10px}
+.day-card.expanded .day-exercises{display:block}
+.ex-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--paper3);cursor:pointer;transition:opacity .1s}
+.ex-item:last-child{border-bottom:none;padding-bottom:0}
+.ex-item:hover{opacity:.75}
+.ex-cb{width:15px;height:15px;border-radius:3px;border:1.5px solid var(--paper3);background:var(--paper);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .15s}
+.ex-item.ex-done .ex-cb{background:var(--accent2);border-color:var(--accent2);color:white}
+.ex-item.ex-done .ex-label{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--accent2)}
+.ex-label{font-size:12px;color:var(--ink2);line-height:1.4}
+.ex-sets{font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace;margin-top:1px}
+.ex-bar{height:2px;background:var(--paper3);border-radius:1px;overflow:hidden;margin:7px 0 5px}
+.ex-bar-fill{height:2px;background:var(--accent2);border-radius:1px;transition:width .2s}
+.mark-btn{width:100%;padding:5px 10px;background:none;border:1px solid var(--paper3);border-radius:6px;cursor:pointer;font-size:11px;color:var(--ink3);font-family:'Instrument Sans',sans-serif;transition:all .15s;text-align:center}
+.mark-btn:hover{border-color:var(--accent2);color:var(--accent)}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.scard{background:var(--paper);border:1px solid var(--paper3);border-radius:12px;padding:1.2rem}
+.scard-val{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--ink)}
+.scard-lbl{font-size:12px;color:var(--ink3);margin-top:2px}
+.sum-table{width:100%;border-collapse:collapse;font-size:13px}
+.sum-table th{text-align:left;padding:6px 10px;font-size:11px;font-weight:500;color:var(--ink3);border-bottom:1px solid var(--paper3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+.sum-table td{padding:8px 10px;border-bottom:1px solid var(--paper3);vertical-align:middle}
+.sum-table tr:last-child td{border-bottom:none}
+.mini-bar-wrap{display:flex;align-items:center;gap:8px}
+.mini-bar{flex:1;height:6px;background:var(--paper3);border-radius:3px;overflow:hidden}
+.mini-bar-fill{height:6px;background:var(--accent2);border-radius:3px}
+.pct-lbl{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);min-width:34px}
+.garmin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.g-card{background:var(--paper);border:1px solid var(--paper3);border-radius:12px;padding:1.2rem}
+.g-wk-lbl{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.g-wk-name{font-weight:600;font-size:14px;margin-bottom:.9rem}
+.g-fields{display:grid;gap:8px}
+.g-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-field label{font-size:11px;color:var(--ink3);display:block;margin-bottom:3px}
+.g-field input,.g-field select,.g-field textarea{width:100%;padding:5px 8px;background:var(--paper2);border:1px solid var(--paper3);border-radius:6px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink);outline:none;transition:border .15s}
+.g-field input:focus,.g-field select:focus,.g-field textarea:focus{border-color:var(--accent)}
+.g-field textarea{resize:vertical;min-height:50px;font-family:'Instrument Sans',sans-serif;font-size:12px}
+.g-save-btn{margin-top:.75rem;padding:6px 14px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-weight:500;transition:opacity .15s}
+.g-save-btn:hover{opacity:.85}
+.g-saved{font-size:11px;color:var(--accent);margin-left:8px;opacity:0;transition:opacity .3s}
+.g-alert{margin-top:.6rem;padding:7px 10px;border-radius:7px;font-size:12px;line-height:1.5}
+.alert-red{background:var(--red-light);color:var(--red)}
+.alert-amber{background:var(--amber-light);color:var(--amber)}
+.alert-green{background:var(--accent-light);color:var(--accent)}
+.knee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem}
+.knee-card,.rule-card{background:var(--paper);border:1px solid var(--paper3);border-radius:12px;padding:1.2rem}
+.knee-card h3,.rule-card h3{font-size:13px;font-weight:600;margin-bottom:.5rem}
+.knee-card p{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:.5rem}
+.knee-prog{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent)}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.rules-grid{grid-template-columns:1fr}}
+.rule-item{font-size:12px;color:var(--ink2);padding:5px 0 5px 12px;border-left:2px solid var(--paper3);margin-bottom:5px;line-height:1.5}
+.rule-item.green{border-left-color:var(--accent2)}
+.rule-item.amber{border-left-color:var(--amber)}
+.rule-item.red{border-left-color:var(--red)}
+.note-box{padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:.75rem}
+.note-amber{background:var(--amber-light);color:var(--amber)}
+.note-red{background:var(--red-light);color:var(--red)}
+.note-green{background:var(--accent-light);color:var(--accent)}
+.traffic-light{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+.tl{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500}
+.tl-green{background:var(--accent-light);color:var(--accent)}
+.tl-amber{background:var(--amber-light);color:var(--amber)}
+.tl-red{background:var(--red-light);color:var(--red)}
+.sec-lbl{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);margin:1.5rem 0 .75rem;display:flex;align-items:center;gap:10px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--paper3)}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>Fann Mountains <em>Training Plan</em></h1>
+      <p>10 weeks · Apr 20 – Jun 28, 2026 · Knee-safe · Hashimoto's adaptive</p>
+    </div>
+    <div class="countdown-block">
+      <div class="countdown-number" id="cdn">—</div>
+      <div class="countdown-label">days to hike</div>
+      <div class="countdown-date">Jul 22, 2026 · Alauddin Pass</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-val" id="h-sess">0</div><div class="hstat-lbl">Sessions done</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-ex">0</div><div class="hstat-lbl">Exercises ticked</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-wk">—</div><div class="hstat-lbl">Current week</div></div>
+    <div class="hstat"><div class="hstat-val" id="h-str">0</div><div class="hstat-lbl">Day streak</div></div>
+  </div>
+  <div class="overall-bar">
+    <div class="overall-bar-label"><span>Overall session progress</span><span id="h-pct">0%</span></div>
+    <div class="bar-track"><div class="bar-fill" id="h-bar" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="nav">
+  <button class="nav-btn active" onclick="sw('plan',this)">Training Plan</button>
+  <button class="nav-btn" onclick="sw('summary',this)">Weekly Summary</button>
+  <button class="nav-btn" onclick="sw('garmin',this)">Garmin Log</button>
+  <button class="nav-btn" onclick="sw('knee',this)">Knee Protocol</button>
+  <button class="nav-btn" onclick="sw('rules',this)">Adapt Rules</button>
+</div>
+<div id="view-plan" class="view active"></div>
+<div id="view-summary" class="view">
+  <div class="phase-header"><span class="phase-title">Weekly Summary</span></div>
+  <div class="summary-grid">
+    <div class="scard"><div class="scard-val" id="s-sess">0</div><div class="scard-lbl">Sessions done</div></div>
+    <div class="scard"><div class="scard-val" id="s-ex">0</div><div class="scard-lbl">Exercises ticked</div></div>
+    <div class="scard"><div class="scard-val" id="s-str">0</div><div class="scard-lbl">Day streak</div></div>
+    <div class="scard"><div class="scard-val" id="s-pct">0%</div><div class="scard-lbl">Plan complete</div></div>
+  </div>
+  <table class="sum-table"><thead><tr><th>Week</th><th>Dates</th><th>Focus</th><th>Sessions</th><th>Exercises</th><th>Progress</th></tr></thead><tbody id="sum-body"></tbody></table>
+</div>
+<div id="view-garmin" class="view">
+  <div class="phase-header"><span class="phase-title">Garmin Weekly Log</span></div>
+  <p class="phase-desc">Log your key metrics each Sunday. Alerts fire automatically based on your Hashimoto's-adjusted thresholds.</p>
+  <div class="garmin-grid" id="garmin-grid"></div>
+</div>
+<div id="view-knee" class="view">
+  <div class="phase-header"><span class="phase-title">Knee Protocol</span><span class="phase-tag tag-p3">Preventive · old injury</span></div>
+  <p class="phase-desc">Your insurance policy for the Alauddin Pass descent (~1400m continuous downhill with a pack). Do these every strength session, every week — more important than any cardio session.</p>
+  <div class="traffic-light">
+    <div class="tl tl-green">✓ Eccentric step-downs</div><div class="tl tl-green">✓ Isometric wall sits</div><div class="tl tl-green">✓ Glute bridges</div><div class="tl tl-green">✓ Poles on all descents</div><div class="tl tl-amber">~ Running — avoid</div><div class="tl tl-amber">~ Jumping — avoid</div><div class="tl tl-red">✗ High-impact plyometrics</div><div class="tl tl-red">✗ Deep loaded squats &lt;90°</div>
+  </div>
+  <div class="sec-lbl">Key exercises</div>
+  <div class="knee-grid">
+    <div class="knee-card"><h3>Eccentric step-down</h3><p>Stand on a step (15–20cm). Slowly lower heel of free foot to floor over 3–4 seconds. Push back up with the standing leg. The #1 downhill protection exercise.</p><div class="knee-prog">3×10–15 each leg · every strength session</div><div class="note-box note-amber" style="margin-top:8px">Progress height 15→20→25cm only when soreness is 0–1/5 the day after.</div></div>
+    <div class="knee-card"><h3>Isometric wall sit</h3><p>Back against wall, thighs at or above parallel (pain-free angle only). Builds VMO and quad endurance with zero impact — perfect for the old injury.</p><div class="knee-prog">3×30–45s · 3× per week · progress hold time</div></div>
+    <div class="knee-card"><h3>Terminal knee extension (band)</h3><p>Band looped behind knee, stand slightly bent, extend to straight against resistance. Fires VMO directly — stabilises the kneecap. Do before every hike.</p><div class="knee-prog">3×20 each leg · every session warm-up</div></div>
+    <div class="knee-card"><h3>Single-leg glute bridge</h3><p>Lie on back, one foot on floor, extend other leg. Drive hips up via glute. Strong glutes = reduced knee stress on every downhill step.</p><div class="knee-prog">3×12 each leg · every strength session</div></div>
+    <div class="knee-card"><h3>Slow split squat</h3><p>3-second descent, 1-second hold, 2-second rise. Pain-free depth only — never force range. Add pack only when bodyweight is completely smooth.</p><div class="knee-prog">3×10 each leg · 2× per week</div></div>
+    <div class="knee-card"><h3>Trekking poles — mandatory</h3><p>Poles reduce knee load by up to 25% on descents. Practice technique now — wrist straps, poles angled back on downhills. Don't learn this on the Alauddin descent.</p><div class="knee-prog">Every hike session from week 1 onward</div></div>
+  </div>
+  <div class="sec-lbl">On the trail</div>
+  <div class="rules-grid">
+    <div class="rule-card"><h3>Descent rules</h3><div class="rule-item green">Poles out for every descent — no exceptions</div><div class="rule-item green">Zigzag on steep sections to reduce angle</div><div class="rule-item amber">Slower controlled steps beat fast and jarring</div><div class="rule-item red">Never push through knee pain on descent</div></div>
+    <div class="rule-card"><h3>Pain response</h3><div class="rule-item green">0–1/5 → proceed normally</div><div class="rule-item amber">2/5 → drop pack 30%, no downhill, extra wall sits</div><div class="rule-item red">3+/5 → stop downhill work, flat Zone 2 only, reassess after 3 pain-free days</div><div class="note-box note-amber">Topical ibuprofen gel ok evenings. Oral NSAIDs before hiking mask the pain signals you need to hear.</div></div>
+  </div>
+</div>
+<div id="view-rules" class="view">
+  <div class="phase-header"><span class="phase-title">Adaptation Rules</span></div>
+  <p class="phase-desc">Review every Sunday. These rules override the calendar. The plan is a framework — your body and metrics are the authority.</p>
+  <div class="sec-lbl">Garmin metric gates</div>
+  <div class="rules-grid">
+    <div class="rule-card"><h3>Body Battery (pre-session)</h3><div class="rule-item red">&lt;40 → mobility or rest only</div><div class="rule-item amber">40–59 → moderate sessions maximum</div><div class="rule-item green">60+ → green light for hard effort</div></div>
+    <div class="rule-card"><h3>HRV (weekly average)</h3><div class="rule-item green">Normal or rising → proceed as planned</div><div class="rule-item amber">Down &gt;10% vs 4-week avg → easy session only that day</div><div class="rule-item red">Low 3+ days → shift hard sessions back, shorten long hike 30%</div></div>
+    <div class="rule-card"><h3>Resting HR trend</h3><div class="rule-item green">Flat or falling → on track</div><div class="rule-item red">Rising &gt;5–7 bpm above normal → flag overreaching, cross-check sleep</div></div>
+    <div class="rule-card"><h3>Training Status</h3><div class="rule-item green">Productive / Maintaining → good</div><div class="rule-item red">Strained two weeks running → unscheduled deload, no debate</div></div>
+  </div>
+  <div class="sec-lbl">Situation responses</div>
+  <div class="rules-grid">
+    <div class="rule-card"><h3>Feeling strong</h3><div class="rule-item green">Add pack weight OR extend hike — never both in one week</div><div class="rule-item amber">Max load increase: 7–8% per week (Hashimoto's adjusted from standard 10%)</div></div>
+    <div class="rule-card"><h3>Hashimoto's fatigue</h3><div class="rule-item green">Energy 3+/5 → proceed (likely training fatigue)</div><div class="rule-item amber">Energy 2/5 → easy movement only, recheck tomorrow</div><div class="rule-item red">Energy 1/5 → full rest, zero training guilt</div><div class="rule-item red">1–2/5 for 3+ consecutive days → contact your doctor</div></div>
+    <div class="rule-card"><h3>Missed a week</h3><div class="rule-item amber">Resume at 80% of the missed week's targets</div><div class="rule-item red">Do not catch up — catch-up weeks cause injuries</div></div>
+    <div class="rule-card"><h3>Sunday 5-min review</h3><div class="rule-item green">1. HRV weekly avg vs 4-week baseline</div><div class="rule-item green">2. Resting HR 7-day trend</div><div class="rule-item green">3. Knee soreness 1–5 right now</div><div class="rule-item green">4. Energy and motivation 1–5</div><div class="rule-item green">5. Decide: progress / hold / deload</div><div class="rule-item green">6. Set pack weight + Saturday hike duration</div></div>
+  </div>
+</div>
+<script>
+const HD=new Date('2026-07-22T00:00:00'),SD=new Date('2026-04-20T00:00:00');
+const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const WEEKS=[
+  {n:1,name:'Baseline + switch-on',phase:'p1',deload:false},{n:2,name:'Eccentric intro',phase:'p1',deload:false},{n:3,name:'Consolidate + listen',phase:'p1',deload:true},
+  {n:4,name:'Load introduction',phase:'p2',deload:false},{n:5,name:'Elevation + descent',phase:'p2',deload:false},{n:6,name:'Back-to-back days',phase:'p2',deload:false},{n:7,name:'Deload',phase:'p2',deload:true},
+  {n:8,name:'Full simulation',phase:'p3',deload:false},{n:9,name:'Step-back',phase:'p3',deload:true},{n:10,name:'Taper → depart',phase:'p3',deload:true}
+];
+const PHASES=[
+  {id:'p1',label:'Phase 1',name:'Activate',tag:'tag-p1',wks:[1,2,3],desc:'Re-activate glutes, VMO and posterior chain. Zero impact. Eccentric and isometric knee work only. Establish your Garmin baselines.'},
+  {id:'p2',label:'Phase 2',name:'Build',tag:'tag-p2',wks:[4,5,6,7],desc:'Add pack weight, elevation gain, downhill treadmill. Uphill intervals from week 5. First back-to-back hike days in week 6.'},
+  {id:'p3',label:'Phase 3',name:'Peak + Taper',tag:'tag-p3',wks:[8,9,10],desc:'Full simulation in week 8. Volume drops 40% in week 9. Week 10 is pure taper — arrive fresh, not flat.'}
+];
+const S={
+1:[
+  {t:'strength',n:'Lower body activation',d:'35 min',e:[{l:'Glute bridge',s:'3×15'},{l:'Clamshell',s:'3×15 each side'},{l:'TKE band (terminal knee ext.)',s:'3×20 each leg'},{l:'Isometric wall sit',s:'3×30s — pain-free range only'},{l:'Dead bug',s:'3×10'}]},
+  {t:'cardio',n:'Zone 2 incline walk',d:'40 min',e:[{l:'Warm-up flat',s:'5 min'},{l:'Incline walk +3–5%',s:'30 min — HR 60–70% max, conversational'},{l:'Cool-down flat',s:'5 min'},{l:'Log distance + elevation on Garmin',s:'✓'}]},
+  {t:'mobility',n:'Mobility + McGill core',d:'25 min',e:[{l:'McGill curl-up',s:'3×8 each side'},{l:'McGill side plank',s:'3×20s each side'},{l:'McGill bird-dog',s:'3×8 each side'},{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle circles + dorsiflexion',s:'2 min each'},{l:'Thoracic rotation (foam roller)',s:'2 min'}]},
+  {t:'strength',n:'Eccentric step-down focus',d:'30 min',e:[{l:'Eccentric step-down (15cm, 3-sec descent)',s:'3×10 each leg'},{l:'Single-leg glute bridge',s:'3×12 each leg'},{l:'Pallof press (band)',s:'3×12 each side'},{l:'Dead bug',s:'3×10'}]},
+  {t:'rest',n:'Rest or gentle walk',d:'20 min',e:[{l:'Check Body Battery — if <50: full rest',s:'✓'},{l:'Log morning HRV',s:'✓'},{l:'Rate knee soreness 1–5',s:'✓'}]},
+  {t:'hike',n:'Longer hike',d:'60–75 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike — no pack, flat + gentle incline',s:'60–75 min Zone 2'},{l:'Log elevation gain on Garmin',s:'✓'},{l:'Post-hike calf raises',s:'2×20'}]},
+  {t:'rest',n:'Full rest + weekly review',d:'—',e:[{l:'Log HRV weekly avg (Garmin Log tab)',s:'✓'},{l:'Rate knee soreness 1–5',s:'✓'},{l:'Rate energy 1–5',s:'✓'},{l:'Decide next week: progress / hold / deload',s:'✓'}]}
+],
+2:[
+  {t:'strength',n:'Lower body + eccentric',d:'35 min',e:[{l:'Glute bridge',s:'3×15'},{l:'Eccentric step-down (15–20cm, 3-sec)',s:'3×12 each leg'},{l:'TKE band',s:'3×20 each leg'},{l:'Dead bug',s:'3×10'},{l:'Pallof press',s:'3×12 each side'}]},
+  {t:'cardio',n:'Zone 2 incline walk + pack',d:'40 min',e:[{l:'Strap on 4 kg daypack',s:'✓'},{l:'Treadmill +3–5% grade',s:'35 min — HR 60–70% max'},{l:'Cool-down flat',s:'5 min'},{l:'Log elevation gain on Garmin',s:'✓'}]},
+  {t:'mobility',n:'Mobility + McGill core',d:'25 min',e:[{l:'McGill Big 3',s:'3×8–10 each'},{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle dorsiflexion',s:'2 min each'},{l:'Thoracic rotation',s:'2 min'},{l:'IT band foam roll',s:'60s each side'}]},
+  {t:'strength',n:'Eccentric + posterior chain',d:'35 min',e:[{l:'Eccentric step-down (15–20cm, 3-sec)',s:'3×12 each leg'},{l:'Single-leg glute bridge',s:'3×12 each leg'},{l:'Pallof press',s:'3×12 each side'},{l:'Bird-dog',s:'3×10 each side'}]},
+  {t:'rest',n:'Rest or gentle walk',d:'20 min',e:[{l:'Check Body Battery — if <50: full rest',s:'✓'},{l:'Log morning HRV',s:'✓'}]},
+  {t:'hike',n:'Longer hike with pack',d:'75–90 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 4 kg pack, flat + gentle incline',s:'75–90 min Zone 2'},{l:'Log all Garmin metrics',s:'✓'},{l:'Post-hike calf raises',s:'2×20'}]},
+  {t:'rest',n:'Full rest — Phase 1 gate',d:'—',e:[{l:'Log HRV weekly avg in Garmin Log',s:'✓'},{l:'GATE: Knee soreness ≤1/5? (need this to enter Phase 2)',s:'✓ / ✗'},{l:'Energy score 1–5',s:'✓'},{l:'Plan week 3 or decide Phase 2 readiness',s:'✓'}]}
+],
+3:[
+  {t:'mobility',n:'Mobility + gentle activation',d:'25 min',e:[{l:'McGill Big 3 — half volume',s:'2×8'},{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle mobility',s:'2 min each'},{l:'Thoracic rotation',s:'2 min'}]},
+  {t:'cardio',n:'Easy Zone 2 walk — deload',d:'35 min',e:[{l:'Flat walk — 4 kg pack',s:'35 min conversational pace'},{l:'Deload: no pushing intensity',s:'✓'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Deload rest day',s:'✓'},{l:'Log HRV',s:'✓'}]},
+  {t:'strength',n:'Light activation — half volume',d:'25 min',e:[{l:'Glute bridge',s:'2×12'},{l:'TKE band',s:'2×15 each leg'},{l:'Eccentric step-down (15cm)',s:'2×10 each leg — bodyweight'},{l:'Dead bug',s:'2×8'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Deload rest day',s:'✓'},{l:'Log HRV',s:'✓'}]},
+  {t:'hike',n:'Easy recovery hike',d:'60 min',e:[{l:'Hike: 4 kg pack, flat terrain',s:'60 min Zone 2 only'},{l:'This is recovery, not training',s:'✓'},{l:'Log Garmin data',s:'✓'}]},
+  {t:'rest',n:'Full rest — Phase 2 gate',d:'—',e:[{l:'Log HRV weekly avg + resting HR',s:'✓'},{l:'GATE: Knee soreness ≤1/5?',s:'✓ / ✗'},{l:'GATE: HRV stable vs week 1 baseline?',s:'✓ / ✗'},{l:'Energy score 1–5',s:'✓'},{l:'Decision: enter Phase 2 or repeat week 3?',s:'✓'}]}
+],
+4:[
+  {t:'strength',n:'Strength A — lower body',d:'40 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Goblet squat (pain-free depth)',s:'3×12'},{l:'Romanian deadlift',s:'3×10'},{l:'Eccentric step-down (20cm, 3-sec)',s:'3×12 each leg'},{l:'Single-leg glute bridge',s:'3×12 each leg'},{l:'McGill Big 3',s:'3×10 each'}]},
+  {t:'cardio',n:'Zone 2 incline walk',d:'45 min',e:[{l:'Strap on 6 kg pack',s:'✓'},{l:'Treadmill +5–7% grade',s:'40 min — HR 60–70% max'},{l:'Cool-down flat',s:'5 min'},{l:'Log distance, elevation, avg HR',s:'✓'}]},
+  {t:'mobility',n:'Mobility + trekking poles',d:'30 min',e:[{l:'Trekking pole technique practice',s:'10 min — wrist straps, pole angle'},{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle + calf stretch',s:'2 min each'},{l:'IT band foam roll',s:'60s each side'},{l:'Thoracic rotation',s:'2 min'}]},
+  {t:'strength',n:'Strength B — posterior chain',d:'40 min',e:[{l:'Split squat (bodyweight, 3-sec descent)',s:'3×10 each leg'},{l:'Single-leg RDL',s:'3×10 each leg'},{l:'Hip thrust',s:'3×15'},{l:'Pallof press',s:'3×12 each side'},{l:'Side plank',s:'3×30s each side'}]},
+  {t:'downhill',n:'Downhill treadmill intro',d:'40 min',e:[{l:'Warm-up flat',s:'15 min'},{l:'Downhill at −3 to −5% — slow + controlled',s:'15 min — poles engaged, quad-braking'},{l:'Cool-down flat',s:'10 min'},{l:'Rate knee response after (1–5)',s:'✓'}]},
+  {t:'hike',n:'Longer hike with pack',d:'100 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 6 kg pack, mix incline + flat',s:'100 min — poles on any descent'},{l:'Log total ascent + descent on Garmin',s:'✓'},{l:'Post-hike: calf raises + hip flexor',s:'2×20 + 60s each'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Log HRV weekly avg + resting HR',s:'✓'},{l:'Rate knee soreness 1–5',s:'✓'},{l:'Rate energy 1–5',s:'✓'},{l:'Set pack weight + hike plan for week 5',s:'✓'}]}
+],
+5:[
+  {t:'strength',n:'Strength A',d:'45 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Goblet squat',s:'3×12'},{l:'Single-leg RDL',s:'3×10 each leg'},{l:'Eccentric step-down (20cm, 4-sec)',s:'3×15 each leg'},{l:'McGill Big 3',s:'3×10'},{l:'Pallof press',s:'3×12 each side'}]},
+  {t:'hills',n:'Uphill intervals',d:'50 min',e:[{l:'Strap on 7 kg pack',s:'✓'},{l:'Warm-up flat',s:'10 min'},{l:'5× intervals at +10% grade',s:'5 min each, Zone 3'},{l:'Recovery walk between intervals',s:'2 min flat each'},{l:'Cool-down flat',s:'5 min'},{l:'Log avg HR during intervals',s:'✓'}]},
+  {t:'mobility',n:'Mobility',d:'30 min',e:[{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle dorsiflexion',s:'2 min each'},{l:'IT band foam roll',s:'60s each side'},{l:'Thoracic rotation',s:'2 min'},{l:'Calf + Achilles stretch',s:'60s each side'}]},
+  {t:'strength',n:'Strength B',d:'45 min',e:[{l:'Split squat with 4 kg, 3-sec descent',s:'3×10 each leg'},{l:'Single-leg RDL',s:'3×10 each leg'},{l:'Hip thrust',s:'3×15'},{l:'Pallof press',s:'3×12 each side'},{l:'Side plank with leg lift',s:'3×35s each side'}]},
+  {t:'downhill',n:'Downhill treadmill — −6 to −8%',d:'45 min',e:[{l:'Warm-up flat',s:'10 min'},{l:'Downhill at −6 to −8%',s:'25 min — slow, controlled, poles, quad-brake'},{l:'Cool-down flat',s:'10 min'},{l:'Rate knee response (1–5)',s:'✓'}]},
+  {t:'hike',n:'Long hike',d:'2–2.5 hrs',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 7–8 kg pack, outdoor ascent + descent',s:'2–2.5 hrs Zone 2–3'},{l:'Poles mandatory on every descent',s:'✓'},{l:'Log: distance, ascent, descent, avg HR',s:'✓'},{l:'Eat every 60–90 min on trail',s:'✓'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Log HRV weekly avg + resting HR',s:'✓'},{l:'Rate knee soreness 1–5',s:'✓'},{l:'Rate energy 1–5',s:'✓'},{l:'Set pack weight for week 6',s:'✓'}]}
+],
+6:[
+  {t:'strength',n:'Strength A',d:'45 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Bulgarian split squat with pack',s:'3×10 each leg'},{l:'Eccentric step-down (20cm, 4-sec)',s:'3×15 each leg'},{l:'Single-leg RDL',s:'3×10 each leg'},{l:'McGill Big 3',s:'3×10'},{l:'Pallof press',s:'3×12 each side'}]},
+  {t:'hills',n:'Uphill intervals',d:'50 min',e:[{l:'Strap on 8 kg pack',s:'✓'},{l:'Warm-up flat',s:'10 min'},{l:'5× intervals at +10% grade',s:'6 min each — Zone 3, watch HR ceiling'},{l:'Recovery walk between intervals',s:'2 min flat each'},{l:'Cool-down flat',s:'5 min'}]},
+  {t:'mobility',n:'Mobility + poles technique',d:'30 min',e:[{l:'Trekking pole descent drills',s:'10 min'},{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle mobility',s:'2 min each'},{l:'IT band foam roll',s:'60s each side'},{l:'Thoracic rotation',s:'2 min'}]},
+  {t:'downhill',n:'Downhill focus — −7 to −8%',d:'45 min',e:[{l:'Warm-up flat',s:'10 min'},{l:'Downhill at −7 to −8%',s:'25 min — slow, controlled, poles'},{l:'Cool-down flat',s:'10 min'},{l:'Rate knee response (1–5)',s:'✓'}]},
+  {t:'rest',n:'Rest — Body Battery gate',d:'—',e:[{l:'Body Battery must be 55+ before Saturday hike',s:'✓'},{l:'If <55: extend rest — no exceptions',s:'✓'},{l:'Eat well, sleep 8 hrs, hydrate',s:'✓'}]},
+  {t:'hike',n:'Long hike — full load',d:'3–4 hrs',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 8–9 kg pack, outdoor ascent + descent',s:'3–4 hrs Zone 2–3'},{l:'Poles mandatory on ALL descents',s:'✓'},{l:'Eat every 60–90 min on trail',s:'✓'},{l:'Log: distance, ascent, descent, avg HR, time',s:'✓ Garmin'}]},
+  {t:'hike',n:'Back-to-back hike — fatigued',d:'60–90 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 6 kg pack — Zone 2 max, legs already tired',s:'60–90 min'},{l:'Trains your day-2 Fann response',s:'✓'},{l:'Log Garmin metrics',s:'✓'}]}
+],
+7:[
+  {t:'mobility',n:'Mobility only — deload',d:'25 min',e:[{l:'McGill Big 3 — half sets',s:'2×8'},{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle mobility',s:'2 min each'}]},
+  {t:'cardio',n:'Easy Zone 2 walk — deload',d:'35 min',e:[{l:'Flat walk — 5 kg pack',s:'35 min conversational'},{l:'No intensity, no hills',s:'✓'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Deload rest day',s:'✓'},{l:'Log HRV',s:'✓'}]},
+  {t:'strength',n:'Light strength — half volume',d:'30 min',e:[{l:'Eccentric step-down — do not skip',s:'2×10 each leg'},{l:'Glute bridge',s:'2×12'},{l:'Split squat bodyweight',s:'2×8 each leg'},{l:'McGill Big 3',s:'2×8'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Deload rest day',s:'✓'},{l:'Log HRV',s:'✓'}]},
+  {t:'hike',n:'Easy hike — deload',d:'75 min',e:[{l:'Hike: 5 kg pack, gentle terrain',s:'75 min Zone 2 only'},{l:'Poles on any descent',s:'✓'},{l:'Log Garmin data',s:'✓'}]},
+  {t:'rest',n:'Full rest — Phase 3 gate',d:'—',e:[{l:'Log HRV weekly avg + resting HR',s:'✓'},{l:'GATE: Knee soreness ≤1/5?',s:'✓ / ✗'},{l:'GATE: HRV back to baseline?',s:'✓ / ✗'},{l:'Energy score 1–5',s:'✓'},{l:'Decision: enter Phase 3 or extra deload?',s:'✓'}]}
+],
+8:[
+  {t:'strength',n:'Maintenance strength',d:'35 min',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Eccentric step-down (20cm)',s:'3×12 each leg'},{l:'Glute bridge',s:'3×15'},{l:'Split squat with pack',s:'2×10 each leg'},{l:'McGill Big 3',s:'2×10'}]},
+  {t:'hills',n:'Uphill + descent combo',d:'55 min',e:[{l:'Strap on 10 kg pack',s:'✓'},{l:'Uphill at +10%',s:'20 min Zone 3'},{l:'Downhill at −8%',s:'20 min — poles, controlled'},{l:'Repeat cycle if feeling strong',s:'optional'},{l:'Rate knee response (1–5)',s:'✓'}]},
+  {t:'rest',n:'Full rest — pre-simulation',d:'—',e:[{l:'Mandatory rest — body charges for Saturday',s:'✓'},{l:'Target Body Battery 70+ by Saturday morning',s:'✓'},{l:'Sleep 8 hrs minimum',s:'✓'}]},
+  {t:'mobility',n:'Easy mobility only',d:'25 min',e:[{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle mobility',s:'2 min each'},{l:'IT band foam roll',s:'60s each side'}]},
+  {t:'rest',n:'Full rest — pre-big-day',d:'—',e:[{l:'Eat well — prioritise carbohydrates',s:'✓'},{l:'Hydrate thoroughly',s:'✓'},{l:'Sleep 8 hrs',s:'✓'},{l:'Prep pack for simulation day',s:'✓'}]},
+  {t:'hike',n:'FULL SIMULATION',d:'5–6 hrs',e:[{l:'Strap on 10–12 kg pack',s:'✓'},{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 800–1000m gain + descent',s:'5–6 hrs outdoor'},{l:'Poles mandatory on ALL descents',s:'✓'},{l:'Eat every 60–90 min — exactly as in Tajikistan',s:'✓'},{l:'Log everything: distance, ascent, descent, HR, time',s:'✓ Garmin'},{l:'Note: knee response on descent (1–5)',s:'✓'}]},
+  {t:'hike',n:'Day-2 fatigue hike',d:'90 min',e:[{l:'Legs are tired — that is the point',s:'✓'},{l:'Hike: 7–8 kg pack, Zone 2 max',s:'90 min'},{l:'Slower than Saturday is fine',s:'✓'},{l:'Poles on any descent',s:'✓'},{l:'Log Garmin metrics',s:'✓'}]}
+],
+9:[
+  {t:'strength',n:'Light strength — half sets',d:'30 min',e:[{l:'Eccentric step-down — do not skip',s:'2×10 each leg'},{l:'Glute bridge',s:'2×12'},{l:'Split squat bodyweight',s:'2×8 each leg'},{l:'McGill Big 3',s:'2×8'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Step-back week rest day',s:'✓'},{l:'Log HRV',s:'✓'}]},
+  {t:'mobility',n:'Mobility — quality control',d:'25 min',e:[{l:'Full body mobility scan',s:'✓'},{l:'Hip flexor, ankle, IT band, thoracic',s:'2 min each'},{l:'Note any niggles and address now',s:'✓'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Step-back week rest day',s:'✓'}]},
+  {t:'rest',n:'Full rest',d:'—',e:[{l:'Pre-weekend rest',s:'✓'},{l:'Log HRV + Body Battery',s:'✓'}]},
+  {t:'hike',n:'Moderate consolidation hike',d:'2 hrs',e:[{l:'TKE band warm-up',s:'3×20 each leg'},{l:'Hike: 6–8 kg pack, Zone 2 max',s:'2 hrs'},{l:'No hard effort — consolidation only',s:'✓'},{l:'Poles on any descent',s:'✓'},{l:'Log Garmin data',s:'✓'}]},
+  {t:'rest',n:'Full rest — final review',d:'—',e:[{l:'Log HRV weekly avg + resting HR',s:'✓'},{l:'Rate knee soreness 1–5',s:'✓'},{l:'Rate energy 1–5',s:'✓'},{l:'You are ready for the Fann. Trust the work.',s:'✓'}]}
+],
+10:[
+  {t:'rest',n:'Easy taper walk',d:'30 min',e:[{l:'Flat walk — no pack',s:'30 min'},{l:'Taper: keep legs moving, not training',s:'✓'}]},
+  {t:'mobility',n:'Mobility',d:'25 min',e:[{l:'Hip flexor stretch',s:'60s each side'},{l:'Ankle mobility',s:'2 min each'},{l:'Thoracic rotation',s:'2 min'}]},
+  {t:'rest',n:'Easy taper walk',d:'30 min',e:[{l:'Flat walk — no pack',s:'30 min'},{l:'Taper — easy and calm',s:'✓'}]},
+  {t:'rest',n:'Pack your bag',d:'—',e:[{l:'Check all gear: boots, poles, layers',s:'✓'},{l:'Double medication supply — split across two bags',s:'✓'},{l:'Pack trail snacks (gluten-free if needed)',s:'✓'},{l:'Rest day otherwise',s:'✓'}]},
+  {t:'rest',n:'Full rest — pre-travel',d:'—',e:[{l:'Sleep 8 hrs',s:'✓'},{l:'Eat well, hydrate',s:'✓'},{l:'Trust the 10 weeks. You have done the work.',s:'✓'}]},
+  {t:'rest',n:'Travel to Tajikistan',d:'—',e:[{l:'No training. Your job is to arrive.',s:'✓'},{l:'Hydrate on the flight',s:'✓'},{l:'Stretch legs every hour during travel',s:'✓'}]},
+  {t:'rest',n:'Acclimatise in Panjakent',d:'—',e:[{l:'Easy walk around town — no effort',s:'30–40 min'},{l:'Note resting HR vs home (expect +10–20 bpm)',s:'✓'},{l:'Eat local food carefully — small portions first',s:'✓'},{l:'Sleep. The Fann starts tomorrow.',s:'✓'}]}
+]
+};
+
+// STATE
+let ST={sess:{},ex:{},garmin:{}};
+function load(){try{const s=localStorage.getItem('fann-v3');if(s)ST=JSON.parse(s);}catch(e){}}
+function save(){try{localStorage.setItem('fann-v3',JSON.stringify(ST));}catch(e){}}
+
+function td(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function dk(d){return d.toISOString().slice(0,10);}
+function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function diff(a,b){return Math.round((b-a)/86400000);}
+function exDone(dkey,wk,di){let c=0;const t=S[wk][di].e.length;for(let i=0;i<t;i++)if(ST.ex[dkey+'-'+i])c++;return c;}
+function exTotal(wk,di){return S[wk][di].e.length;}
+
+// BUILD PLAN
+function buildPlan(){
+  const con=document.getElementById('view-plan');con.innerHTML='';
+  const now=td();
+  PHASES.forEach(ph=>{
+    const pDiv=document.createElement('div');
+    const phH=document.createElement('div');phH.className='phase-header';
+    const wr=ph.wks[0]===1?'Wks 1–3':ph.wks[0]===4?'Wks 4–7':'Wks 8–10';
+    phH.innerHTML=`<span class="phase-title">${ph.label} · ${ph.name}</span><span class="phase-tag ${ph.tag}">${wr}</span>`;
+    pDiv.appendChild(phH);
+    const phD=document.createElement('p');phD.className='phase-desc';phD.textContent=ph.desc;
+    pDiv.appendChild(phD);
+    ph.wks.forEach(wk=>{
+      const wd=WEEKS[wk-1];
+      const ws=addD(SD,(wk-1)*7);
+      const isCW=now>=ws&&now<addD(ws,7);
+      const wb=document.createElement('div');wb.className='week-block';wb.id='wb-'+wk;
+      const dr=`${ws.toLocaleDateString('en-GB',{month:'short',day:'numeric'})} – ${addD(ws,6).toLocaleDateString('en-GB',{month:'short',day:'numeric'})}`;
+      const wh=document.createElement('div');wh.className='week-header';
+      wh.innerHTML=`<div class="week-title-group"><span class="week-label">Week ${wk} · ${dr}</span><span class="week-name">${wd.name}${isCW?'<span class="today-badge">this week</span>':''}</span>${wd.deload?'<span class="week-deload-tag">Deload</span>':''}</div><div class="week-progress-wrap"><div class="week-bar-track"><div class="week-bar-fill" id="wbar-${wk}" style="width:0%"></div></div><span class="week-pct" id="wpct-${wk}">0%</span></div>`;
+      wb.appendChild(wh);
+      const grid=document.createElement('div');grid.className='days-grid';
+      S[wk].forEach((sess,di)=>{
+        const dd=addD(ws,di);const dkey=dk(dd);
+        const isPast=dd<now;const isToday=dkey===dk(now);
+        const sDone=!!ST.sess[dkey];
+        const eD=exDone(dkey,wk,di);const eT=exTotal(wk,di);
+        const ePct=Math.round(eD/eT*100);
+        const card=document.createElement('div');
+        card.id='dc-'+dkey;card.className='day-card'+(sDone?' done':'')+(isToday?' today':'')+(isPast&&!sDone?' past':'');
+        card.setAttribute('data-wk',wk);card.setAttribute('data-di',di);card.setAttribute('data-dk',dkey);
+        const exHTML=sess.e.map((ex,i)=>{
+          const ek=dkey+'-'+i;const done=!!ST.ex[ek];
+          return `<div class="ex-item${done?' ex-done':''}" id="exi-${ek}" onclick="togEx('${dkey}',${wk},${di},${i})"><div class="ex-cb" id="excb-${ek}">${done?'✓':''}</div><div><div class="ex-label">${ex.l}</div><div class="ex-sets">${ex.s}</div></div></div>`;
+        }).join('');
+        card.innerHTML=`<div class="day-header" onclick="togExpand(this.parentElement)">
+          <div class="day-top"><div><div class="day-date">${dd.toLocaleDateString('en-GB',{month:'short',day:'numeric'})}</div><div class="day-dow">${DOW[di]}</div></div><div class="day-session-check" id="dsc-${dkey}">${sDone?'✓':''}</div></div>
+          <span class="day-type type-${sess.t}">${sess.t}</span>
+          <div class="day-name">${sess.n}</div>
+          <div class="day-duration">${sess.d}</div>
+          <div class="ex-mini-bar"><div class="ex-mini-fill" id="emf-${dkey}" style="width:${ePct}%"></div></div>
+          <div class="expand-hint" id="eh-${dkey}">${eD}/${eT} · tap to expand</div>
+        </div>
+        <div class="day-exercises" id="dex-${dkey}">
+          ${exHTML}
+          <div class="ex-bar"><div class="ex-bar-fill" id="ebf-${dkey}" style="width:${ePct}%"></div></div>
+          <button class="mark-btn" id="mb-${dkey}" onclick="markAll('${dkey}',${wk},${di})">${sDone?'Unmark session':'Mark all &amp; complete session'}</button>
+        </div>`;
+        grid.appendChild(card);
+      });
+      wb.appendChild(grid);pDiv.appendChild(wb);
+    });
+    con.appendChild(pDiv);
+  });
+}
+
+function togExpand(card){card.classList.toggle('expanded');}
+
+function togEx(dkey,wk,di,i){
+  const ek=dkey+'-'+i;
+  if(ST.ex[ek])delete ST.ex[ek];else ST.ex[ek]=true;
+  const done=!!ST.ex[ek];
+  const item=document.getElementById('exi-'+ek);const cb=document.getElementById('excb-'+ek);
+  if(item)item.className='ex-item'+(done?' ex-done':'');
+  if(cb){cb.textContent=done?'✓':'';cb.style.color=done?'white':'transparent';}
+  const eD=exDone(dkey,wk,di);const eT=exTotal(wk,di);
+  if(eD===eT)ST.sess[dkey]=true;else delete ST.sess[dkey];
+  save();refreshCard(dkey,wk,di);refreshWkBar(wk);refreshHeader();
+}
+
+function markAll(dkey,wk,di){
+  const eT=exTotal(wk,di);const eD=exDone(dkey,wk,di);
+  const doMark=eD<eT||!ST.sess[dkey];
+  for(let i=0;i<eT;i++){
+    const ek=dkey+'-'+i;
+    if(doMark)ST.ex[ek]=true;else delete ST.ex[ek];
+    const item=document.getElementById('exi-'+ek);const cb=document.getElementById('excb-'+ek);
+    if(item)item.className='ex-item'+(doMark?' ex-done':'');
+    if(cb){cb.textContent=doMark?'✓':'';cb.style.color=doMark?'white':'transparent';}
+  }
+  if(doMark)ST.sess[dkey]=true;else delete ST.sess[dkey];
+  save();refreshCard(dkey,wk,di);refreshWkBar(wk);refreshHeader();
+}
+
+function refreshCard(dkey,wk,di){
+  const card=document.getElementById('dc-'+dkey);if(!card)return;
+  const now=td();const dd=new Date(dkey+'T00:00:00');
+  const isPast=dd<now;const isToday=dkey===dk(now);const sDone=!!ST.sess[dkey];
+  card.className='day-card'+(sDone?' done':'')+(isToday?' today':'')+(isPast&&!sDone?' past':'');
+  const dsc=document.getElementById('dsc-'+dkey);if(dsc)dsc.textContent=sDone?'✓':'';
+  const eD=exDone(dkey,wk,di);const eT=exTotal(wk,di);
+  const ePct=Math.round(eD/eT*100);
+  const emf=document.getElementById('emf-'+dkey);if(emf)emf.style.width=ePct+'%';
+  const ebf=document.getElementById('ebf-'+dkey);if(ebf)ebf.style.width=ePct+'%';
+  const eh=document.getElementById('eh-'+dkey);if(eh)eh.textContent=`${eD}/${eT} · tap to expand`;
+  const mb=document.getElementById('mb-'+dkey);if(mb)mb.innerHTML=sDone?'Unmark session':'Mark all &amp; complete session';
+}
+
+function refreshWkBar(wk){
+  let tEx=0,dEx=0;
+  for(let di=0;di<7;di++){
+    const dkey=dk(addD(addD(SD,(wk-1)*7),di));
+    tEx+=exTotal(wk,di);dEx+=exDone(dkey,wk,di);
+  }
+  const pct=tEx?Math.round(dEx/tEx*100):0;
+  const bar=document.getElementById('wbar-'+wk);const lbl=document.getElementById('wpct-'+wk);
+  if(bar)bar.style.width=pct+'%';if(lbl)lbl.textContent=pct+'%';
+}
+
+function refreshHeader(){
+  const now=td();
+  const totSess=70;const doneSess=Object.keys(ST.sess).length;
+  let totEx=0,doneEx=0;
+  for(let wk=1;wk<=10;wk++)for(let di=0;di<7;di++){
+    const dkey=dk(addD(addD(SD,(wk-1)*7),di));
+    totEx+=exTotal(wk,di);doneEx+=exDone(dkey,wk,di);
+  }
+  document.getElementById('cdn').textContent=Math.max(0,diff(now,HD));
+  document.getElementById('h-sess').textContent=doneSess;
+  document.getElementById('h-ex').textContent=doneEx;
+  const pct=Math.round(doneSess/totSess*100);
+  document.getElementById('h-pct').textContent=pct+'%';
+  document.getElementById('h-bar').style.width=pct+'%';
+  const dss=diff(SD,now);
+  document.getElementById('h-wk').textContent=dss>=0&&dss<70?'W'+(Math.floor(dss/7)+1):(dss<0?'Soon':'✓');
+  let streak=0,cd=new Date(now);
+  while(ST.sess[dk(cd)]){streak++;cd=addD(cd,-1);}
+  document.getElementById('h-str').textContent=streak;
+  // summary panel
+  const ss=document.getElementById('s-sess');if(ss)ss.textContent=doneSess;
+  const se=document.getElementById('s-ex');if(se)se.textContent=doneEx;
+  const sst=document.getElementById('s-str');if(sst)sst.textContent=streak;
+  const sp=document.getElementById('s-pct');if(sp)sp.textContent=pct+'%';
+  refreshSumTable();
+}
+
+function refreshSumTable(){
+  const tb=document.getElementById('sum-body');if(!tb)return;tb.innerHTML='';
+  WEEKS.forEach(wd=>{
+    const ws=addD(SD,(wd.n-1)*7);let sd=0,tEx=0,dEx=0;
+    for(let di=0;di<7;di++){
+      const dkey=dk(addD(ws,di));
+      if(ST.sess[dkey])sd++;
+      tEx+=exTotal(wd.n,di);dEx+=exDone(dkey,wd.n,di);
+    }
+    const pct=tEx?Math.round(dEx/tEx*100):0;
+    const dr=`${ws.toLocaleDateString('en-GB',{month:'short',day:'numeric'})} – ${addD(ws,6).toLocaleDateString('en-GB',{month:'short',day:'numeric'})}`;
+    tb.innerHTML+=`<tr><td><strong>Wk ${wd.n}</strong>${wd.deload?' <span class="week-deload-tag">Deload</span>':''}</td><td style="color:var(--ink3);font-family:'DM Mono',monospace;font-size:11px">${dr}</td><td style="font-size:13px">${wd.name}</td><td style="font-family:'DM Mono',monospace;font-size:12px">${sd}/7</td><td style="font-family:'DM Mono',monospace;font-size:12px">${dEx}/${tEx}</td><td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div><span class="pct-lbl">${pct}%</span></div></td></tr>`;
+  });
+}
+
+// GARMIN LOG
+function buildGarmin(){
+  const grid=document.getElementById('garmin-grid');grid.innerHTML='';
+  WEEKS.forEach(wd=>{
+    const ws=addD(SD,(wd.n-1)*7);const we=addD(ws,6);
+    const gk='wk'+wd.n;const sv=ST.garmin[gk]||{};
+    const dr=`${ws.toLocaleDateString('en-GB',{month:'short',day:'numeric'})} – ${we.toLocaleDateString('en-GB',{month:'short',day:'numeric'})}`;
+    const c=document.createElement('div');c.className='g-card';
+    const statuses=['Productive','Maintaining','Recovery','Strained','Unproductive','Peaking'];
+    c.innerHTML=`<div class="g-wk-lbl">Week ${wd.n} · ${dr}</div>
+    <div class="g-wk-name">${wd.name}${wd.deload?' <span class="week-deload-tag">Deload</span>':''}</div>
+    <div class="g-fields">
+      <div class="g-row">
+        <div class="g-field"><label>HRV weekly avg (ms)</label><input type="number" id="g-hrv-${wd.n}" placeholder="e.g. 48" value="${sv.hrv||''}"></div>
+        <div class="g-field"><label>Resting HR (bpm)</label><input type="number" id="g-rhr-${wd.n}" placeholder="e.g. 58" value="${sv.rhr||''}"></div>
+      </div>
+      <div class="g-row">
+        <div class="g-field"><label>Body Battery (avg waking)</label><input type="number" id="g-bb-${wd.n}" placeholder="e.g. 62" value="${sv.bb||''}"></div>
+        <div class="g-field"><label>Knee soreness (1–5)</label><select id="g-kn-${wd.n}"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option${sv.kn==v?' selected':''}>${v}</option>`).join('')}</select></div>
+      </div>
+      <div class="g-row">
+        <div class="g-field"><label>Energy score (1–5)</label><select id="g-en-${wd.n}"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option${sv.en==v?' selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="g-field"><label>Training status</label><select id="g-ts-${wd.n}"><option value="">—</option>${statuses.map(v=>`<option${sv.ts===v?' selected':''}>${v}</option>`).join('')}</select></div>
+      </div>
+      <div class="g-field"><label>Notes / adaptations made</label><textarea id="g-nt-${wd.n}" placeholder="e.g. Dropped downhill — knee at 2/5. Swapped Thu for easy walk.">${sv.nt||''}</textarea></div>
+    </div>
+    <div id="ga-${wd.n}"></div>
+    <button class="g-save-btn" onclick="saveGarmin(${wd.n})">Save week ${wd.n}</button>
+    <span class="g-saved" id="gs-${wd.n}">Saved ✓</span>`;
+    grid.appendChild(c);
+    if(sv.hrv||sv.bb||sv.kn||sv.en)renderAlert(wd.n,sv);
+  });
+}
+
+function renderAlert(wk,d){
+  const el=document.getElementById('ga-'+wk);if(!el)return;
+  const alerts=[];
+  if(d.bb&&+d.bb<40)alerts.push({c:'alert-red',m:'Body Battery <40 — rest or mobility only'});
+  else if(d.bb&&+d.bb<60)alerts.push({c:'alert-amber',m:'Body Battery 40–59 — moderate sessions only'});
+  if(d.kn&&+d.kn>=3)alerts.push({c:'alert-red',m:'Knee 3+/5 — stop downhill work, flat Zone 2 only'});
+  else if(d.kn&&+d.kn===2)alerts.push({c:'alert-amber',m:'Knee 2/5 — drop pack 30%, no downhill treadmill'});
+  if(d.en&&+d.en<=1)alerts.push({c:'alert-red',m:"Energy 1/5 — full rest, likely thyroid day (Hashimoto's)"});
+  else if(d.en&&+d.en===2)alerts.push({c:'alert-amber',m:'Energy 2/5 — easy movement only, recheck tomorrow'});
+  if(d.ts==='Strained')alerts.push({c:'alert-red',m:'Training Status: Strained — trigger unscheduled deload'});
+  el.innerHTML=alerts.map(a=>`<div class="g-alert ${a.c}">${a.m}</div>`).join('');
+}
+
+function saveGarmin(wk){
+  const gk='wk'+wk;
+  const d={hrv:document.getElementById('g-hrv-'+wk).value,rhr:document.getElementById('g-rhr-'+wk).value,bb:document.getElementById('g-bb-'+wk).value,kn:document.getElementById('g-kn-'+wk).value,en:document.getElementById('g-en-'+wk).value,ts:document.getElementById('g-ts-'+wk).value,nt:document.getElementById('g-nt-'+wk).value};
+  ST.garmin[gk]=d;save();renderAlert(wk,d);
+  const el=document.getElementById('gs-'+wk);el.style.opacity=1;setTimeout(()=>{el.style.opacity=0;},2000);
+}
+
+function sw(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');btn.classList.add('active');
+  if(id==='summary')refreshSumTable();
+}
+
+// INIT
+load();buildPlan();buildGarmin();
+for(let wk=1;wk<=10;wk++)refreshWkBar(wk);
+refreshHeader();
+setTimeout(()=>{
+  const now=td();const dss=diff(SD,now);
+  if(dss>=0&&dss<70){const wk=Math.floor(dss/7)+1;const el=document.getElementById('wb-'+wk);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+},300);
+setInterval(()=>{document.getElementById('cdn').textContent=Math.max(0,diff(td(),HD));},60000);
+</script>
+</body>
+</html>
